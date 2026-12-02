@@ -1,0 +1,6 @@
+# Local runs and tests. Fabric notebooks need nothing extra.
+# The tests pass on pyspark 3.5.3 (Fabric Runtime 1.3) and pyspark 4.1.4 (Fabric Runtime 2.0).
+# Needs Python 3.11 and Java 17.
+pyspark==3.5.3
+pandas>=2.0
+pytest>=8.0
