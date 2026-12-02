@@ -1,0 +1,20 @@
+# generated data and local outputs
+data/
+output/
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# spark local runs
+spark-warehouse/
+metastore_db/
+derby.log
+
+# editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
