@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FHIR De-identification Architecture</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #F7F9FC; }
+  svg { display: block; font-family: "Segoe UI", Calibri, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1F3864"/>
+    </marker>
+  </defs>
+  <rect width="1920" height="1080" fill="#F7F9FC"/>
+
+  <text x="80" y="96" font-size="50" font-weight="700" fill="#1F3864">FHIR Data Lake &amp; De-identification</text>
+  <text x="80" y="146" font-size="28" fill="#4A5560">Sample project on Microsoft Fabric  ·  synthetic data  ·  PySpark, Delta Lake  ·  HIPAA Safe Harbor</text>
+
+  <!-- Landing -->
+  <text x="220" y="250" font-size="26" font-weight="700" fill="#1F3864" text-anchor="middle">EHR EXPORTS</text>
+  <rect x="70" y="275" width="300" height="420" rx="14" fill="#FFFFFF" stroke="#2E74B5" stroke-width="3"/>
+  <text x="220" y="320" font-size="24" font-weight="600" fill="#1F3864" text-anchor="middle">FHIR R4 bulk export</text>
+  <text x="220" y="352" font-size="20" fill="#4A5560" text-anchor="middle">NDJSON, one export a month</text>
+  <g font-size="22" fill="#1F3864">
+    <text x="100" y="410">• Patient</text>
+    <text x="100" y="452">• Encounter</text>
+    <text x="100" y="494">• Observation</text>
+    <text x="100" y="536">• Condition</text>
+    <text x="100" y="578">• MedicationRequest</text>
+  </g>
+  <text x="220" y="640" font-size="18" fill="#6B7785" text-anchor="middle">duplicates, bad records and</text>
+  <text x="220" y="666" font-size="18" fill="#6B7785" text-anchor="middle">late arrivals included</text>
+
+  <line x1="378" y1="485" x2="448" y2="485" stroke="#1F3864" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <!-- Fabric lakehouse -->
+  <rect x="456" y="210" width="1000" height="620" rx="22" fill="#EEF3F8" stroke="#1F3864" stroke-width="3"/>
+  <text x="486" y="250" font-size="26" font-weight="700" fill="#1F3864">MICROSOFT FABRIC LAKEHOUSE</text>
+
+  <!-- identified schema -->
+  <rect x="480" y="270" width="460" height="440" rx="16" fill="#FDF3F2" stroke="#B42318" stroke-width="3" stroke-dasharray="10 6"/>
+  <text x="500" y="304" font-size="22" font-weight="700" fill="#B42318">identified schema · restricted</text>
+
+  <rect x="500" y="325" width="200" height="235" rx="14" fill="#F6E3D3" stroke="#A0522D" stroke-width="3"/>
+  <text x="600" y="370" font-size="30" font-weight="700" fill="#8B4513" text-anchor="middle">Bronze</text>
+  <g font-size="19" fill="#4A3A2E" text-anchor="middle">
+    <text x="600" y="420">Raw JSON kept</text>
+    <text x="600" y="452">Each export once</text>
+    <text x="600" y="484">Count vs manifest</text>
+  </g>
+
+  <rect x="720" y="325" width="200" height="235" rx="14" fill="#EEF0F3" stroke="#8A939E" stroke-width="3"/>
+  <text x="820" y="370" font-size="30" font-weight="700" fill="#4A5560" text-anchor="middle">Silver</text>
+  <g font-size="19" fill="#3A434C" text-anchor="middle">
+    <text x="820" y="420">Latest version</text>
+    <text x="820" y="452">JSON flattened</text>
+    <text x="820" y="484">Units standardized</text>
+    <text x="820" y="516">References checked</text>
+  </g>
+  <line x1="702" y1="442" x2="716" y2="442" stroke="#1F3864" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <rect x="500" y="585" width="200" height="105" rx="12" fill="#FFFFFF" stroke="#B42318" stroke-width="2.5"/>
+  <text x="600" y="628" font-size="22" font-weight="700" fill="#B42318" text-anchor="middle">Quarantine</text>
+  <text x="600" y="660" font-size="17" fill="#4A5560" text-anchor="middle">rule broken + raw JSON</text>
+
+  <rect x="720" y="585" width="200" height="105" rx="12" fill="#FFFFFF" stroke="#B42318" stroke-width="2.5"/>
+  <text x="820" y="628" font-size="22" font-weight="700" fill="#B42318" text-anchor="middle">Crosswalk</text>
+  <text x="820" y="660" font-size="17" fill="#4A5560" text-anchor="middle">source id → random key</text>
+
+  <!-- deidentified schema -->
+  <rect x="965" y="270" width="465" height="440" rx="16" fill="#EAF6F4" stroke="#0F7B6C" stroke-width="3"/>
+  <text x="985" y="304" font-size="22" font-weight="700" fill="#0F7B6C">deidentified schema · for analysts</text>
+
+  <rect x="985" y="325" width="425" height="235" rx="14" fill="#FBF1CF" stroke="#B8920F" stroke-width="3"/>
+  <text x="1197" y="370" font-size="30" font-weight="700" fill="#8A6D00" text-anchor="middle">De-identified</text>
+  <g font-size="20" fill="#4A3D00" text-anchor="middle">
+    <text x="1197" y="420">Random patient and encounter keys</text>
+    <text x="1197" y="452">Dates reduced to year</text>
+    <text x="1197" y="484">ZIP3 or 000, ages 90+ grouped</text>
+    <text x="1197" y="516">No names, contacts, notes or ids</text>
+  </g>
+  <line x1="922" y1="442" x2="981" y2="442" stroke="#1F3864" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <rect x="985" y="585" width="425" height="105" rx="12" fill="#FFFFFF" stroke="#0F7B6C" stroke-width="2.5"/>
+  <text x="1197" y="628" font-size="22" font-weight="700" fill="#0F7B6C" text-anchor="middle">Checks</text>
+  <text x="1197" y="660" font-size="18" fill="#4A5560" text-anchor="middle">leak check · k-anonymity · audit log · data quality</text>
+
+  <rect x="480" y="740" width="950" height="64" rx="12" fill="#1F3864"/>
+  <text x="955" y="781" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle">fhir_transforms.py: one module, used by the notebooks and the local tests</text>
+
+  <line x1="1458" y1="485" x2="1508" y2="485" stroke="#1F3864" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <!-- Consumers -->
+  <text x="1681" y="250" font-size="26" font-weight="700" fill="#1F3864" text-anchor="middle">WHO USES IT</text>
+  <rect x="1516" y="275" width="330" height="96" rx="14" fill="#FFF8DB" stroke="#D4A900" stroke-width="3"/>
+  <text x="1681" y="315" font-size="25" font-weight="700" fill="#1F3864" text-anchor="middle">Analysts</text>
+  <text x="1681" y="349" font-size="19" fill="#4A5560" text-anchor="middle">de-identified tables only</text>
+  <rect x="1516" y="383" width="330" height="96" rx="14" fill="#FFF8DB" stroke="#D4A900" stroke-width="3"/>
+  <text x="1681" y="423" font-size="25" font-weight="700" fill="#1F3864" text-anchor="middle">Privacy officer</text>
+  <text x="1681" y="457" font-size="19" fill="#4A5560" text-anchor="middle">leak check, k-anonymity</text>
+  <rect x="1516" y="491" width="330" height="96" rx="14" fill="#FFF8DB" stroke="#D4A900" stroke-width="3"/>
+  <text x="1681" y="531" font-size="25" font-weight="700" fill="#1F3864" text-anchor="middle">Compliance</text>
+  <text x="1681" y="565" font-size="19" fill="#4A5560" text-anchor="middle">audit log for every run</text>
+  <rect x="1516" y="599" width="330" height="96" rx="14" fill="#FFF8DB" stroke="#D4A900" stroke-width="3"/>
+  <text x="1681" y="639" font-size="25" font-weight="700" fill="#1F3864" text-anchor="middle">Data engineering</text>
+  <text x="1681" y="673" font-size="19" fill="#4A5560" text-anchor="middle">quarantine, completeness</text>
+
+  <!-- Results -->
+  <rect x="70" y="870" width="570" height="140" rx="16" fill="#1F3864"/>
+  <text x="355" y="934" font-size="40" font-weight="700" fill="#FFFFFF" text-anchor="middle">0 identifiers leaked</text>
+  <text x="355" y="976" font-size="22" fill="#CFE2F3" text-anchor="middle">every value checked against known identifiers</text>
+
+  <rect x="675" y="870" width="570" height="140" rx="16" fill="#1F3864"/>
+  <text x="960" y="934" font-size="40" font-weight="700" fill="#FFFFFF" text-anchor="middle">Fail-closed policy</text>
+  <text x="960" y="976" font-size="22" fill="#CFE2F3" text-anchor="middle">a column without a rule stops the run</text>
+
+  <rect x="1280" y="870" width="570" height="140" rx="16" fill="#1F3864"/>
+  <text x="1565" y="934" font-size="40" font-weight="700" fill="#FFFFFF" text-anchor="middle">Late records released</text>
+  <text x="1565" y="976" font-size="22" fill="#CFE2F3" text-anchor="middle">held until their encounter arrives</text>
+
+  <text x="1850" y="1052" font-size="20" fill="#6B7785" text-anchor="end">Muhammad Ubaid  ·  Senior Data Engineer</text>
+</svg>
+</body>
+</html>
